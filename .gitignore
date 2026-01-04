@@ -1,0 +1,11 @@
+node_modules
+public
+.env
+.env.dev
+.env.prod
+logs
+package-lock.json
+pnpm-lock.yaml
+docs
+src/modules/*/swagger/_spec
+src/modules/*/swagger/_spec/*

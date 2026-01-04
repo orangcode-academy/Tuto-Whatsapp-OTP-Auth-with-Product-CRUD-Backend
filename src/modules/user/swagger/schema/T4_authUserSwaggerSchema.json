@@ -1,0 +1,117 @@
+{
+  "RefreshUserTokenPayload": {
+    "type": "object",
+    "properties": {
+      "refreshToken": {
+        "type": "string",
+        "example": "refresh-token-123",
+        "description": "Token to refresh the session"
+      }
+    }
+  },
+  "RefreshUserTokenResponse": {
+    "type": "object",
+    "properties": {
+      "accessToken": {
+        "type": "string",
+        "example": "new-access-token-123",
+        "description": "New JWT access token"
+      },
+      "refreshToken": {
+        "type": "string",
+        "example": "new-refresh-token-123",
+        "description": "New JWT refresh token"
+      }
+    }
+  },
+  "SignoutUserResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "Successfully signed out",
+        "description": "Confirmation message"
+      }
+    }
+  },
+  "RequestOTPUserPayload": {
+    "type": "object",
+    "properties": {
+      "phoneNumber": {
+        "type": "string",
+        "example": "+229 01 62 00 00 00",
+        "description": "User phone number"
+      },
+      "channel": {
+        "type": "string",
+        "example": "whatsapp",
+        "description": "Message channel"
+      }
+    }
+  },
+  "RequestOTPUserResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Success"
+      },
+      "codeSent": {
+        "type": "boolean",
+        "example": true,
+        "description": "Code sent"
+      },
+      "message": {
+        "type": "string",
+        "example": "OTP code sent via email",
+        "description": "Message"
+      },
+      "expiresAt": {
+        "type": "string",
+        "example": "1762952362220",
+        "description": "Expiration Date"
+      },
+      "channel": {
+        "type": "string",
+        "example": "email",
+        "description": "Message channel"
+      }
+    }
+  },
+  "VerifyOTPUserPayload": {
+    "type": "object",
+    "properties": {
+      "otpCode": {
+        "type": "string",
+        "example": "1234",
+        "description": "OTP code"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "+229 01 62 00 00 00",
+        "description": "User phone number"
+      },
+      "channel": {
+        "type": "string",
+        "example": "whatsapp",
+        "description": "Message channel"
+      }
+    }
+  },
+  "VerifyOTPUserResponse": {
+    "type": "object",
+    "properties": {
+      "accessToken": {
+        "type": "string",
+        "example": "access-token-123",
+        "description": "JWT access token"
+      },
+      "refreshToken": {
+        "type": "string",
+        "example": "refresh-token-123",
+        "description": "JWT refresh token"
+      }
+    }
+  }
+}

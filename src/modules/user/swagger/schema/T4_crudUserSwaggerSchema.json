@@ -1,0 +1,282 @@
+{
+  "User": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "example": "69468ab9d0d58904cc45a460",
+        "description": "Unique identifier for the user"
+      },
+      "createdAt": {
+        "type": "string",
+        "example": "2025-02-17T12:57:49.410Z",
+        "description": "Timestamp when the user was created"
+      },
+      "updatedAt": {
+        "type": "string",
+        "example": "2025-10-08T14:20:23.011Z",
+        "description": "Timestamp when the user was last updated"
+      },
+      "firstName": {
+        "type": "string",
+        "example": "August63",
+        "description": "FirstName of User"
+      },
+      "lastName": {
+        "type": "string",
+        "example": "Daryl.Dickinson71",
+        "description": "LastName of User"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Spiritus centum copia alioqui.",
+        "description": "PhoneNumber of User"
+      },
+      "identity": {
+        "type": "string",
+        "example": "69468ab9d0d58904cc45a461",
+        "description": "Identity of User"
+      },
+      "roles": {
+        "type": "string",
+        "example": ["user"],
+        "description": "Roles of User"
+      },
+      "isActive": {
+        "type": "string",
+        "example": true,
+        "description": "IsActive of User"
+      },
+      "isBlocked": {
+        "type": "string",
+        "example": true,
+        "description": "IsBlocked of User"
+      }
+    },
+    "required": []
+  },
+  "CreateUserPayload": {
+    "type": "object",
+    "properties": {
+      "firstName": {
+        "type": "string",
+        "example": "Erin_Ankunding",
+        "description": "FirstName of User"
+      },
+      "lastName": {
+        "type": "string",
+        "example": "David0",
+        "description": "LastName of User"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Arma comprehendo cito infit ambitus.",
+        "description": "PhoneNumber of User"
+      },
+      "roles": {
+        "type": "string",
+        "example": ["user"],
+        "description": "Roles of User"
+      }
+    },
+    "required": []
+  },
+  "UpdateUserPayload": {
+    "type": "object",
+    "properties": {
+      "firstName": {
+        "type": "string",
+        "example": "George.Turner56",
+        "description": "FirstName of User"
+      },
+      "lastName": {
+        "type": "string",
+        "example": "Adonis.Veum",
+        "description": "LastName of User"
+      },
+      "phoneNumber": {
+        "type": "string",
+        "example": "Tempus ultra aptus demo.",
+        "description": "PhoneNumber of User"
+      },
+      "roles": {
+        "type": "string",
+        "example": ["user"],
+        "description": "Roles of User"
+      }
+    },
+    "required": []
+  },
+  "UserPaginationResponse": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "description": "Current page number"
+      },
+      "totalPages": {
+        "type": "integer",
+        "example": 10,
+        "description": "Total number of pages"
+      },
+      "totalItems": {
+        "type": "integer",
+        "example": 100,
+        "description": "Total number of items"
+      },
+      "perPage": {
+        "type": "integer",
+        "example": 10,
+        "description": "Items per page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/User"
+        },
+        "description": "Array of results for the current page"
+      }
+    }
+  },
+  "CreateUserResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/User"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the create operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User created successfully",
+        "description": "Creation success message"
+      }
+    }
+  },
+  "UpdateUserResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/User"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteUserResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  },
+  "FindUserResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/User"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "UserErrorResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "An error occurred",
+        "description": "Error message"
+      },
+      "code": {
+        "type": "integer",
+        "example": 400,
+        "description": "HTTP status code"
+      },
+      "success": {
+        "type": "boolean",
+        "example": false,
+        "description": "Indicates if the operation was unsuccessful"
+      }
+    }
+  },
+  "GetUserProfileResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/User"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "UpdateUserProfileResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/User"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteUserProfileResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "User deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  }
+}

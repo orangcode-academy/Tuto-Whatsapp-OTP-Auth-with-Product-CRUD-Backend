@@ -1,0 +1,221 @@
+{
+  "Product": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "example": "69468b66323a75142ceed22b",
+        "description": "Unique identifier for the product"
+      },
+      "createdAt": {
+        "type": "string",
+        "example": "2025-06-27T09:31:50.454Z",
+        "description": "Timestamp when the product was created"
+      },
+      "updatedAt": {
+        "type": "string",
+        "example": "2025-10-14T13:33:44.280Z",
+        "description": "Timestamp when the product was last updated"
+      },
+      "user": {
+        "type": "string",
+        "example": "69468b66323a75142ceed22c",
+        "description": "User of Product"
+      },
+      "name": {
+        "type": "string",
+        "example": "Travis.Mayer21",
+        "description": "Name of Product"
+      },
+      "description": {
+        "type": "string",
+        "example": "Cinis cado sol deinde candidus quis ciminatio ullam spes ustulo.",
+        "description": "Description of Product"
+      },
+      "price": {
+        "type": "string",
+        "example": 5020479643097910,
+        "description": "Price of Product"
+      },
+      "images": {
+        "type": "string",
+        "example": ["Amplitudo timidus arx."],
+        "description": "Images of Product"
+      }
+    },
+    "required": []
+  },
+  "CreateProductPayload": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Aglae78",
+        "description": "Name of Product"
+      },
+      "description": {
+        "type": "string",
+        "example": "Acerbitas cogo repudiandae.",
+        "description": "Description of Product"
+      },
+      "price": {
+        "type": "string",
+        "example": 1593534215670755,
+        "description": "Price of Product"
+      },
+      "images": {
+        "type": "string",
+        "example": ["Carpo cenaculum dedico ustulo textus deleo talus defessus vir dens."],
+        "description": "Images of Product"
+      }
+    },
+    "required": []
+  },
+  "UpdateProductPayload": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Nina_Sawayn",
+        "description": "Name of Product"
+      },
+      "description": {
+        "type": "string",
+        "example": "Ad cuppedia cernuus.",
+        "description": "Description of Product"
+      },
+      "price": {
+        "type": "string",
+        "example": 1797104461309826,
+        "description": "Price of Product"
+      },
+      "images": {
+        "type": "string",
+        "example": ["Decretum spiculum debeo clamo desipio."],
+        "description": "Images of Product"
+      }
+    },
+    "required": []
+  },
+  "ProductPaginationResponse": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "description": "Current page number"
+      },
+      "totalPages": {
+        "type": "integer",
+        "example": 10,
+        "description": "Total number of pages"
+      },
+      "totalItems": {
+        "type": "integer",
+        "example": 100,
+        "description": "Total number of items"
+      },
+      "perPage": {
+        "type": "integer",
+        "example": 10,
+        "description": "Items per page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Product"
+        },
+        "description": "Array of results for the current page"
+      }
+    }
+  },
+  "CreateProductResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Product"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the create operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Product created successfully",
+        "description": "Creation success message"
+      }
+    }
+  },
+  "UpdateProductResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Product"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the update operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Product updated successfully",
+        "description": "Update success message"
+      }
+    }
+  },
+  "DeleteProductResponse": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the delete operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Product deleted successfully",
+        "description": "Deletion success message"
+      }
+    }
+  },
+  "FindProductResponse": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Product"
+      },
+      "success": {
+        "type": "boolean",
+        "example": true,
+        "description": "Indicates if the find operation was successful"
+      },
+      "message": {
+        "type": "string",
+        "example": "Product retrieved successfully",
+        "description": "Retrieval success message"
+      }
+    }
+  },
+  "ProductErrorResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "example": "An error occurred",
+        "description": "Error message"
+      },
+      "code": {
+        "type": "integer",
+        "example": 400,
+        "description": "HTTP status code"
+      },
+      "success": {
+        "type": "boolean",
+        "example": false,
+        "description": "Indicates if the operation was unsuccessful"
+      }
+    }
+  }
+}
